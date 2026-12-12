@@ -61,7 +61,7 @@ function bindTabs() {
     "tab-points": document.getElementById("panel-points"),
     "tab-faq": document.getElementById("panel-faq"),
   };
-  function show(id) {
+  function show(id, keepHash) {
     tabs.forEach((tab) => {
       const on = tab.id === id;
       tab.setAttribute("aria-selected", on ? "true" : "false");
@@ -71,18 +71,20 @@ function bindTabs() {
     if (id === "tab-points") {
       document.querySelectorAll(".format[open] .levels").forEach((bar) => centerLevel(bar, false));
     }
+    if (keepHash) return;
     const hash = id === "tab-faq" ? "#faq" : "#points";
     if (location.hash !== hash) history.replaceState(null, "", hash);
   }
   tabs.forEach((tab) => tab.addEventListener("click", () => show(tab.id)));
+  let target = null;
+  try { target = location.hash.length > 1 ? document.querySelector(location.hash) : null; } catch (e) { target = null; }
   const start = location.hash === "#faq" || location.hash.startsWith("#how-") || location.hash === "#compare"
+    || (target && target.closest("#panel-faq"))
     ? "tab-faq"
     : "tab-points";
-  show(start);
-  if (location.hash && location.hash !== "#points" && location.hash !== "#faq") {
-    const el = document.querySelector(location.hash);
-    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
-  }
+  // A deep link (#how-calculated, #usta-documents …) keeps its hash and scrolls to its target.
+  show(start, Boolean(target));
+  if (target) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
 }
 
 bindTables();

@@ -62,7 +62,7 @@ a { color: inherit; }
   margin: 0 auto;
   padding: 22px var(--pad) 16px;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
   gap: 18px 28px;
   border-bottom: 1px solid var(--rule-strong);
@@ -84,6 +84,8 @@ a { color: inherit; }
   border-bottom: 2px solid transparent;
 }
 .site-nav a:hover { border-bottom-color: var(--rule-strong); }
+.masthead .site-nav { flex-wrap: nowrap; }
+.masthead .issue { white-space: normal; text-wrap: balance; }
 .site-nav a[aria-current="page"] { border-bottom-color: var(--ink); }
 
 main { display: block; }
@@ -397,6 +399,11 @@ button.save:disabled { opacity: 0.5; cursor: progress; }
 }
 
 /* Tablet */
+/* Medium widths: nine nav links no longer fit beside the brand, so the nav goes under it on one row */
+@media (max-width: 1099px) {
+  .masthead { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .masthead .site-nav { justify-content: flex-start; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--rule); }
+}
 @media (max-width: 1079px) {
   .plots-page .desk { grid-template-columns: minmax(0, 1fr); grid-template-areas: "opener" "tabs" "rail" "stream"; }
   .rail { position: static; max-height: none; overflow: visible; padding: 0 0 36px; }

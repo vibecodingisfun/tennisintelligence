@@ -1,0 +1,46 @@
+{
+  "_note": "Titles, descriptions and share tags for the static pages; tools/apply-meta.py writes them into each page on every build. /maindraw/ keeps its own tags. /videos/ is written by build-videos.py.",
+  "image": "https://tennisintelligence.org/assets/share.png",
+  "pages": {
+    "index.html": {
+      "url": "https://tennisintelligence.org/",
+      "title": "Tennis Intelligence · Tennis Statistics and Charts, ATP and WTA",
+      "description": "Tennis Intelligence charts how tennis is really played: 495,128 ATP and WTA tour matches and 7,088 shot-by-shot charts, drawn so you can find any player."
+    },
+    "plots/index.html": {
+      "url": "https://tennisintelligence.org/plots/",
+      "title": "ATP & WTA Shot Statistics: 13 Charts · Tennis Intelligence",
+      "description": "Drop shots, forehands, backhands, serve and double faults under pressure: where every player with 40+ charted matches sits in the field, with each formula."
+    },
+    "topics/index.html": {
+      "url": "https://tennisintelligence.org/topics/",
+      "title": "Tennis Debates in Numbers: Big 3 vs Sinner & Alcaraz · Tennis Intelligence",
+      "description": "Thirteen tennis questions answered with tour data since October 2016: Big 3 against Sinner and Alcaraz by age, top-10 churn, Grand Slam champions, upsets, retirements, court speed."
+    },
+    "radar/index.html": {
+      "url": "https://tennisintelligence.org/radar/",
+      "title": "Playing Style Radar: ATP & WTA Top 20 · Tennis Intelligence",
+      "description": "Radar charts of how the ATP and WTA top 20 and the Big 3 play: serve, return, rally and finishing, each spoke a percentile against the tour."
+    },
+    "styles/index.html": {
+      "url": "https://tennisintelligence.org/styles/",
+      "title": "ATP Playing Styles: Attacker, Counterpuncher, Grinder · Tennis Intelligence",
+      "description": "Which ATP players are attackers, counterpunchers, grinders or pushers: the active top 50 and notable players, with the rates, scores and five-year changes."
+    },
+    "data/index.html": {
+      "url": "https://tennisintelligence.org/data/",
+      "title": "What We Chart from ATP & WTA Match Data · Tennis Intelligence",
+      "description": "495,128 tour matches (ATP since 1967, WTA since 1990) and 7,088 shot-by-shot charts: what we can draw from them, where the data comes from, and how to ask for a chart."
+    },
+    "usta/index.html": {
+      "url": "https://tennisintelligence.org/usta/",
+      "title": "USTA Junior Points Table 2026 & Rankings Explained · Tennis Intelligence",
+      "description": "Every USTA junior points table for 2026, Level 1 to Level 7, by round and draw format, plus how national standings add up: best 6 singles, 15% of doubles, bonus points."
+    },
+    "about/index.html": {
+      "url": "https://tennisintelligence.org/about/",
+      "title": "About Tennis Intelligence: Who Makes It and How Facts Are Checked",
+      "description": "Who makes Tennis Intelligence, where its tennis data comes from, how every chart, number and video fact is checked, and how to reach us."
+    }
+  }
+}

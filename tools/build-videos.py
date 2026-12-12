@@ -12,7 +12,9 @@ import json
 import os
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 SITE = Path(__file__).resolve().parent.parent
 VIDEO_REPO = Path(os.environ.get("VIDEO_REPO", Path.home() / "Developer/social-media-video"))
@@ -126,10 +128,9 @@ def jsonld(vids):
                 "name": v["title"],
                 "description": v["title"],
                 "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg",
-                "uploadDate": v["posted"].replace(" ", "T") + ":00-05:00",
+                "uploadDate": eastern_iso(v["posted"]),
                 "duration": iso_dur(v["secs"]) if v["secs"] else None,
                 "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}",
-                "contentUrl": f"https://www.youtube.com/watch?v={v['id']}",
             },
         })
     for it in items:
@@ -143,9 +144,16 @@ NAV = [("Home", "../"), ("Plots", "../plots/"), ("Topics", "../topics/"), ("Rada
        ("MainDraw", "../maindraw/")]
 
 
+def eastern_iso(posted):
+    """posts.csv times are US Eastern wall-clock; give them the right offset (EST or EDT)."""
+    t = datetime.strptime(posted.strip()[:16], "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("America/New_York"))
+    return t.isoformat()
+
+
 def nav(label):
     lines = []
-    for name, href in NAV:
+    links = NAV + ([("About", "../about/")] if label == "Footer" else [])
+    for name, href in links:
         cur = ' aria-current="page"' if name == "Videos" else ""
         lines.append(f'    <a href="{href}"{cur}>{name}</a>')
     return f'  <nav class="site-nav" aria-label="{label}">\n' + "\n".join(lines) + "\n  </nav>"
@@ -196,6 +204,15 @@ def page(vids):
 <title>Videos · Tennis Intelligence</title>
 <meta name="description" content="Short tennis explainers: scoring, rules, rankings, equipment, junior tennis and the numbers behind the pros. {len(vids)} videos by topic.">
 <link rel="canonical" href="https://tennisintelligence.org/videos/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tennis Intelligence">
+<meta property="og:title" content="Videos · Tennis Intelligence">
+<meta property="og:description" content="Short tennis explainers: scoring, rules, rankings, equipment, junior tennis and the numbers behind the pros. {len(vids)} videos by topic.">
+<meta property="og:url" content="https://tennisintelligence.org/videos/">
+<meta property="og:image" content="https://tennisintelligence.org/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f4efe4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

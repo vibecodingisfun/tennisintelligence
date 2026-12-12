@@ -1,0 +1,13 @@
+# Every path the site has ever published. seo-check.py fails the build if one is neither
+# served from dist/ nor redirected in _redirects. Add new pages here; never remove a line.
+/
+/plots/
+/topics/
+/radar/
+/styles/
+/data/
+/usta/
+/videos/
+/maindraw/
+/about/
+/charts/

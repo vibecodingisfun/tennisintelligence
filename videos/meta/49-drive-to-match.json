@@ -1,0 +1,34 @@
+{
+  "slug": "before-a-junior-tennis-match",
+  "title": "What to Say Before a Junior Tennis Match, According to Players",
+  "description": "In a study of 42 junior players aged 12-15, expectations to win felt like pressure and most didn't want tactics from parents. What they did want on the drive to a match.",
+  "updated": "2026-12-12",
+  "section": "junior",
+  "section_title": "Junior tennis",
+  "maindraw": true,
+  "answer": [
+    "<p>Practical help, said once. In a study of 42 junior players aged 12 to 15, players said parents' expectations to win felt like pressure, and most did not want technical or tactical advice from their parents. What they did want was practical support, such as food and drink and staying warm, and comments on effort and attitude.</p>"
+  ],
+  "body": [
+    "<h2>What players asked for, and what they didn't</h2>",
+    "<table>",
+    "<thead><tr><th>Easy to say</th><th>What players preferred</th></tr></thead>",
+    "<tbody>",
+    "<tr><td>\"What ranking is she?\"</td><td>Food and drink</td></tr>",
+    "<tr><td>\"How many points will you get if you win?\"</td><td>Help staying warm</td></tr>",
+    "<tr><td>\"You have an easy draw!\"</td><td>Comments on effort and attitude</td></tr>",
+    "<tr><td>\"You're going to win today!\" (our example)</td><td>Advice said once, not repeated</td></tr>",
+    "</tbody></table>",
+    "<p>The first three come from a USTA Eastern article by mental training coach Rob Polishook, which lists them among comments to skip before a match. The right-hand column is from the study: players were annoyed when parents kept repeating advice.</p>",
+    "<h2>The study</h2>",
+    "<p>Knight, Boden and Holt (2010) ran focus groups with 42 junior tennis players aged 12 to 15 about the parental behaviours they preferred. Expectations of success came up as pressure across the groups. It is one study, with players' own words, not a measure of how often parents say these things.</p>",
+    "<h2>When the back seat goes quiet</h2>",
+    "<p>Polishook writes that quiet before a match is usually nerves, not a lack of commitment. His article also suggests keeping technical notes for the evening before or a few days earlier.</p>",
+    "<p>At the courts, the rules for parents are their own list: see <a href=\"/videos/tennis-parent-match-day-rules/\">match-day rules for parents</a>.</p>"
+  ],
+  "sources": [
+    {"title": "Knight, Boden & Holt (2010), \"Junior tennis players' preferences for parental behaviors\", Journal of Applied Sport Psychology 22(4), 377–391 (author manuscript, PDF)", "url": "https://cronfa.swansea.ac.uk/Record/cronfa14906/Download/0014906-10042015111115.pdf", "supports": "42 players aged 12–15; expectations felt as pressure; most did not want technical or tactical advice; practical support wanted; effort and attitude comments welcome; annoyance at repeated advice"},
+    {"title": "Rob Polishook, \"The Mental Game: 5 Ways to Help Your Child Play Their Best\" (USTA Eastern, PDF)", "url": "https://www.usta.com/content/dam/usta/sections/eastern/pdfs/5%20Ways%20to%20Help%20Your%20Child%20Play%20Their%20Best.pdf", "supports": "comments to skip before a match; quiet is usually nerves; technical notes the evening before or days earlier"}
+  ],
+  "related": ["27-match-day", "29-bad-line-calls", "31-first-usta-tournament", "26-usta-points"]
+}

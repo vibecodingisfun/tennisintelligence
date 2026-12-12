@@ -21,6 +21,12 @@ VIDEO_REPO = Path(os.environ.get("VIDEO_REPO", Path.home() / "Developer/social-m
 POSTS = Path(os.environ.get("POSTS_CSV", VIDEO_REPO / "_data/posts.csv"))
 OUT = SITE / "videos/index.html"
 CATS = SITE / "tools/video-categories.json"
+META = SITE / "videos/meta"
+SITEMAP = SITE / "sitemap.xml"
+ORIGIN = "https://tennisintelligence.org"
+# Static pages in the sitemap (video pages are added from videos/meta/).
+STATIC_PAGES = ["/", "/plots/", "/topics/", "/radar/", "/styles/", "/data/", "/usta/", "/videos/",
+                "/maindraw/", "/about/"]
 LONG_S = 180  # longer than this is a long video (16:9), not a Short
 
 FOLLOW = [
@@ -113,7 +119,7 @@ def card(v):
           <span class="vid-len">{fmt_len(v['secs']) if v['secs'] else ''}</span>
           <span class="vid-icon" aria-hidden="true"></span>
         </button>
-        {'<p class="kicker vid-kind">Long video · ' + fmt_len(v['secs']) + '</p>' if v['long'] else ''}<h3>{e(v['title'])}</h3>
+        {'<p class="kicker vid-kind">Long video · ' + fmt_len(v['secs']) + '</p>' if v['long'] else ''}<h3>{f'<a href="/videos/{v["slug"]}/">{e(v["title"])}</a>' if v.get("slug") else e(v['title'])}</h3>
         <p class="vid-meta"><time datetime="{v['date']}">{fmt_date(v['date'])}</time> · {' · '.join(links)}</p>
       </li>"""
 
@@ -139,9 +145,9 @@ def jsonld(vids):
     return json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
 
 
-NAV = [("Home", "../"), ("Plots", "../plots/"), ("Topics", "../topics/"), ("Radar", "../radar/"),
-       ("Styles", "../styles/"), ("Data", "../data/"), ("USTA", "../usta/"), ("Videos", "./"),
-       ("MainDraw", "../maindraw/")]
+NAV = [("Home", "/"), ("Plots", "/plots/"), ("Topics", "/topics/"), ("Radar", "/radar/"),
+       ("Styles", "/styles/"), ("Data", "/data/"), ("USTA", "/usta/"), ("Videos", "/videos/"),
+       ("MainDraw", "/maindraw/")]
 
 
 def eastern_iso(posted):
@@ -152,7 +158,7 @@ def eastern_iso(posted):
 
 def nav(label):
     lines = []
-    links = NAV + ([("About", "../about/")] if label == "Footer" else [])
+    links = NAV + ([("About", "/about/")] if label == "Footer" else [])
     for name, href in links:
         cur = ' aria-current="page"' if name == "Videos" else ""
         lines.append(f'    <a href="{href}"{cur}>{name}</a>')
@@ -219,7 +225,7 @@ def page(vids):
 <link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=23">
-<link rel="stylesheet" href="../assets/videos.css?v=5">
+<link rel="stylesheet" href="../assets/videos.css?v=6">
 <script type="application/ld+json">
 {jsonld(vids)}
 </script>
@@ -318,16 +324,201 @@ def write_home(vids):
     HOME.write_text(s, encoding="utf-8")
 
 
+def load_meta():
+    metas = {}
+    if META.exists():
+        for f in sorted(META.glob("*.json")):
+            m = json.loads(f.read_text(encoding="utf-8"))
+            m["key"] = f.stem
+            for need in ("slug", "title", "description", "updated", "answer", "body", "sources"):
+                if not m.get(need):
+                    sys.exit(f"build-videos: {f.name} has no {need}")
+            if not any(s.get("url", "").startswith("http") for s in m["sources"]):
+                sys.exit(f"build-videos: {f.name} has no checked source link")
+            metas[f.stem] = m
+    slugs = [m["slug"] for m in metas.values()]
+    if len(slugs) != len(set(slugs)):
+        sys.exit("build-videos: two meta files share a slug")
+    return metas
+
+
+def video_ld(v, m):
+    d = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "VideoObject", "name": v["title"], "description": m["description"],
+             "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg",
+             "uploadDate": eastern_iso(v["posted"]),
+             "duration": iso_dur(v["secs"]) if v["secs"] else None,
+             "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}"},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Videos", "item": f"{ORIGIN}/videos/"},
+                {"@type": "ListItem", "position": 2, "name": m["title"], "item": f"{ORIGIN}/videos/{m['slug']}/"}]},
+        ],
+    }
+    d["@graph"][0] = {k: x for k, x in d["@graph"][0].items() if x is not None}
+    return json.dumps(d, ensure_ascii=False, indent=1).replace("</", "<\\/")
+
+
+def video_page(v, m, by_key):
+    e = html.escape
+    url = f"{ORIGIN}/videos/{m['slug']}/"
+    title = f"{m['title']} · Tennis Intelligence"
+    related = [by_key[k] for k in m.get("related", []) if k in by_key][:4]
+    rel_html = ""
+    if related:
+        rel_html = f"""
+  <section class="vp-related" aria-labelledby="vp-rel-title">
+    <h2 id="vp-rel-title">Related videos</h2>
+    <ul class="vid-grid">
+{chr(10).join(card(r) for r in related)}
+    </ul>
+  </section>"""
+    src = "\n".join(
+        f'      <li><a href="{e(s["url"])}">{e(s["title"])}</a>{" — " + e(s["supports"]) if s.get("supports") else ""}</li>'
+        for s in m["sources"])
+    md = ""
+    if m.get("maindraw"):
+        md = ('<p>Keeping track of a junior\'s results? <a href="/maindraw/">MainDraw</a>, an unofficial app by the '
+              'same maker, looks up National Ranking and UTR on a USTA players list and scores the match.</p>')
+    watch = f'https://www.youtube.com/{"watch?v=" if v["long"] else "shorts/"}{v["id"]}'
+    body = "\n".join(m["body"]) if isinstance(m["body"], list) else m["body"]
+    answer = "\n".join(m["answer"]) if isinstance(m["answer"], list) else m["answer"]
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(m['description'])}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tennis Intelligence">
+<meta property="og:title" content="{e(m['title'])}">
+<meta property="og:description" content="{e(m['description'])}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4efe4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=23">
+<link rel="stylesheet" href="/assets/videos.css?v=6">
+<script type="application/ld+json">
+{video_ld(v, m)}
+</script>
+</head>
+<body class="videos-page video-detail">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="brand-block">
+    <a class="brand" href="/">
+      <svg class="mark" viewBox="0 0 54 30" aria-hidden="true">
+        <rect x="1" y="1" width="52" height="28"></rect>
+        <line x1="27" y1="1" x2="27" y2="29"></line>
+        <rect x="13" y="6" width="28" height="18"></rect>
+        <line x1="13" y1="15" x2="41" y2="15"></line>
+      </svg>
+      <span>Tennis Intelligence</span>
+    </a>
+    <p class="issue">A tennis data journal · short explainers on video</p>
+  </div>
+{nav("Site")}
+</header>
+
+<main id="main">
+  <article class="vp">
+    <header class="vp-head">
+      <p class="kicker"><a href="/videos/">Videos</a> · <a href="/videos/#{e(m.get('section', ''))}">{e(m.get('section_title', 'Junior tennis'))}</a></p>
+      <h1>{e(m['title'])}</h1>
+      <div class="vp-answer">
+{answer}
+      </div>
+    </header>
+    <div class="vp-video">
+      <ul class="vid-grid vp-player">
+{card(v)}
+      </ul>
+    </div>
+    <div class="vp-body">
+{body}
+      <aside class="vp-next">
+        <p>All the USTA junior points tables, Level 1 to Level 7, and how national standings add up: <a href="/usta/">USTA junior points and rankings</a>.</p>
+        {md}
+      </aside>
+      <section class="vp-sources" aria-labelledby="vp-src-title">
+        <h2 id="vp-src-title">Sources</h2>
+        <ul>
+{src}
+        </ul>
+        <p class="vp-checked">Checked against these sources on <time datetime="{m['updated']}">{fmt_date(m['updated'])}</time>. Spot an error? <a href="mailto:admin@tennisintelligence.org">admin@tennisintelligence.org</a>. Not affiliated with USTA or Universal Tennis.</p>
+      </section>
+    </div>{rel_html}
+  </article>
+</main>
+
+<footer class="footer">
+  <p class="credit">Videos play from YouTube (privacy-enhanced mode: nothing loads from YouTube until you press play). <a href="{watch}">Watch on YouTube</a>.</p>
+{nav("Footer")}
+</footer>
+<script>
+document.addEventListener("click", function (e) {{
+  var b = e.target.closest(".vid-play");
+  if (!b) return;
+  var f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&playsinline=1&rel=0";
+  f.title = b.getAttribute("aria-label").replace(/^Play: /, "");
+  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.allowFullscreen = true;
+  f.className = "vid-frame";
+  b.replaceWith(f);
+}});
+</script>
+</body>
+</html>
+"""
+
+
+def write_sitemap(pages):
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for path in STATIC_PAGES:
+        lines.append(f"  <url><loc>{ORIGIN}{path}</loc></url>")
+    for path, lastmod in pages:
+        lines.append(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{lastmod}</lastmod></url>")
+    lines.append("</urlset>")
+    SITEMAP.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main():
+    metas = load_meta()
     if not POSTS.exists():
+        if metas:
+            sys.exit(f"build-videos: {POSTS} not found, and video pages exist; refusing to build stale pages")
         print(f"build-videos: {POSTS} not found; keeping the committed videos/index.html")
         return
     vids = load()
     if not vids:
         sys.exit("build-videos: no public YouTube explainers found")
+    by_key = {v["key"]: v for v in vids}
+    for k, m in metas.items():
+        if k not in by_key:
+            sys.exit(f"build-videos: videos/meta/{k}.json has no public YouTube video")
+        by_key[k]["slug"] = m["slug"]
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(page(vids), encoding="utf-8")
     write_home(vids)
+    pages = []
+    for k, m in metas.items():
+        d = SITE / "videos" / m["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(video_page(by_key[k], m, by_key), encoding="utf-8")
+        pages.append((f"/videos/{m['slug']}/", m["updated"]))
+    write_sitemap(pages)
+    if metas:
+        print(f"build-videos: {len(metas)} video pages")
     print(f"build-videos: {len(vids)} videos ({sum(v['long'] for v in vids)} long) -> {OUT.relative_to(SITE)}")
 
 

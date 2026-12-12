@@ -11,3 +11,9 @@
 /maindraw/
 /about/
 /charts/
+/videos/usta-best-6-tournaments/
+/videos/utr-went-down-after-a-win/
+/videos/tennis-parent-match-day-rules/
+/videos/bad-line-call-junior-tennis/
+/videos/first-usta-junior-tournament/
+/videos/before-a-junior-tennis-match/

@@ -1,0 +1,44 @@
+{
+  "slug": "tennis-parent-match-day-rules",
+  "title": "Is Calling Out the Score Coaching? Tennis Parent Match-Day Rules",
+  "description": "What a parent may and may not do at a USTA junior tournament: coaching, cheering, line calls, check-in and officials, from the USTA rulebook and three USTA section guides.",
+  "updated": "2026-12-12",
+  "section": "junior",
+  "section_title": "Junior tennis",
+  "maindraw": true,
+  "answer": [
+    "<p>In one USTA section's parent guide, yes: USTA Texas lists \"That's 40-15\" among the things a parent may not say, and warns the child can lose a point for it. The national rulebook defines coaching as \"advice or instruction of any kind and by any means,\" and does not allow it between points.</p>",
+    "<p>The safe rule on match day: cheer good shots after the point, for both players, and leave the score, the calls and the tactics to the players.</p>"
+  ],
+  "body": [
+    "<h2>Five don'ts and five dos</h2>",
+    "<p>The video merges advice from three USTA section guides (Texas, Southern California, Northern California) with the national rules. No single guide lists all five.</p>",
+    "<table>",
+    "<thead><tr><th>Don't</th><th>Do</th><th>Where it comes from</th></tr></thead>",
+    "<tbody>",
+    "<tr><td>Coach from the fence</td><td>Cheer: \"great shot!\"</td><td>All three section guides; Friend at Court, Rule 30</td></tr>",
+    "<tr><td>Cheer during a point</td><td>Clap after it, for both players</td><td>USTA Texas parent code</td></tr>",
+    "<tr><td>Call lines or the score</td><td>Teach your kid how to get an official</td><td>The Code §16; USTA SoCal guide</td></tr>",
+    "<tr><td>Count on the tournament to wait</td><td>Check in 15 minutes early</td><td>USTA SoCal and Texas guides; Friend at Court, Table 16</td></tr>",
+    "<tr><td>Argue with officials</td><td>Thank them; many are volunteers</td><td>USTA Texas; USTA SoCal</td></tr>",
+    "</tbody></table>",
+    "<h2>What the national rules say</h2>",
+    "<ul>",
+    "<li><b>Coaching</b> is not allowed between points or during the warm-up. In USTA play it is allowed during a 3-minute or 10-minute rest period.</li>",
+    "<li><b>Spectators never make calls.</b> \"No spectator has a part in a match\" (The Code §16). The server announces the score.</li>",
+    "<li><b>Parents' conduct counts against the player.</b> A player who enters a sanctioned tournament consents to penalties for unsportsmanlike conduct, \"including conduct by a person associated with the player.\" The ladder is point, then game, then default.</li>",
+    "<li><b>Check-in:</b> a player must check in at the tournament desk before the scheduled time. The referee does not have to keep a court open; five minutes late or less costs the toss plus one game, and more than 15 minutes late is a default.</li>",
+    "<li><b>Leaving:</b> people who are unsportsmanlike can be asked to leave the tournament site, and must comply.</li>",
+    "</ul>",
+    "<blockquote>\"Once your child enters the court, NO COACHING ALLOWED! You can cheer and that's it!\"<cite>USTA Northern California, Tournament Parent 101</cite></blockquote>",
+    "<h2>Before the next tournament</h2>",
+    "<p>Plan to arrive early enough to check in 15 minutes before the match, tell your player how to call for an official (SoCal: raise the racket), and agree what you will and won't say from the side. Section guides differ, so read your own section's page too. What players themselves say they want from parents is in <a href=\"/videos/before-a-junior-tennis-match/\">the drive to the match</a>.</p>"
+  ],
+  "sources": [
+    {"title": "USTA Friend at Court 2026 (PDF)", "url": "https://www.usta.com/content/dam/usta/officiating/friendatcourt.pdf", "supports": "Rule 30 and USTA Comment 30.2 (coaching); Reg IV.C.10 (no coaching in warm-up); The Code §16 (spectators); Reg IV.C.11 and Table 14 (penalties for associated persons); Reg IV.A.2 and Table 16 (check-in, lateness)"},
+    {"title": "USTA Texas: Code of Conduct for Parents/Guardians (PDF)", "url": "https://www.usta.com/content/dam/usta/sections/texas/pdf/CODE%20OF%20CONDUCT.pdf", "supports": "\"That's 40-15\" listed as strategy; point penalty; no cheering during the point; players request officials"},
+    {"title": "USTA Southern California: Tournament Parent Guide, Sept 2025 (PDF)", "url": "https://ustasocal.com/wp-content/uploads/2025/09/SoCal-Tournament-Parent-Guide.pdf", "supports": "check in 15 minutes early; don't expect the tournament to wait; raise the racket for an official; thank officials"},
+    {"title": "USTA Northern California: Tournament Parent 101", "url": "https://www.usta.com/en/home/play/youth-tennis/programs/northerncalifornia/tournament-parent-101.html", "supports": "no coaching once the child is on court; cheering only; umpires can penalize a child for a parent's conduct"}
+  ],
+  "related": ["29-bad-line-calls", "31-first-usta-tournament", "49-drive-to-match", "26-usta-points"]
+}

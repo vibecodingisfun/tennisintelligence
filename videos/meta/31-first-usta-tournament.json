@@ -1,0 +1,50 @@
+{
+  "slug": "first-usta-junior-tournament",
+  "title": "First USTA Junior Tournament: 5 Things Parents Should Know",
+  "description": "Free junior membership, Junior Circuit vs Level 7, what to pack, check-in and lateness penalties, and the no-coaching rule: a parent's checklist for a first USTA junior tournament.",
+  "updated": "2026-12-12",
+  "section": "junior",
+  "section_title": "Junior tennis",
+  "maindraw": true,
+  "answer": [
+    "<p>Junior USTA membership is free for players 18 and under, and it is required for ranking tournaments. Junior Circuit events earn no ranking points; Level 7, the entry level of the seven tournament levels, does. On the day, check in at the desk before match time: five minutes late can cost a game, and more than 15 can mean a default.</p>"
+  ],
+  "body": [
+    "<h2>1. Membership is free</h2>",
+    "<p>USTA's Junior plan costs $0 for players 18 and under and covers sanctioned events. Players in national and section ranking tournaments must be USTA members. To enter ranking tournaments a player must also be 11, or have completed the 10-and-Under Youth Progression. Tournaments are listed on <a href=\"https://playtennis.usta.com/tournaments\">PlayTennis</a>.</p>",
+    "<h2>2. Junior Circuit or Level 7?</h2>",
+    "<table>",
+    "<thead><tr><th></th><th>Junior Circuit</th><th>Level 7</th></tr></thead>",
+    "<tbody>",
+    "<tr><td>Ranking points</td><td>None</td><td>Yes, per match won: 12 for a round-robin or main-draw win in the 2026 table, less in consolation brackets</td></tr>",
+    "<tr><td>Length</td><td>Up to a half day, 2–4 matches</td><td>No longer than one day; points for at most four matches</td></tr>",
+    "<tr><td>Draws</td><td>—</td><td>Round robin, round robin with first-match consolation, compass, or team</td></tr>",
+    "<tr><td>Balls</td><td>Orange, green or yellow, the organizer's choice</td><td>The 12-and-under division may use green</td></tr>",
+    "<tr><td>Run by</td><td>—</td><td>Your USTA section, which sets draw sizes; check your section</td></tr>",
+    "</tbody></table>",
+    "<p>USTA suggests team play (Team Challenge or Junior Team Tennis) before a Junior Circuit, and a player who can serve, rally and keep score. Every level's points are in the <a href=\"/usta/#points\">points tables</a>.</p>",
+    "<h2>3. What to pack</h2>",
+    "<p>A racquet, tennis shoes, water, and a hat and sunscreen for outdoor play (a USTA section parent guide's list). Matches vary in length, so plan for waiting.</p>",
+    "<h2>4. Check in, on time</h2>",
+    "<p>A player must check in at the tournament desk before the scheduled time of each match, and is not counted as arrived until checked in and ready to play. Section guides say at least 15 minutes early. The lateness penalties apply once a court is available:</p>",
+    "<table>",
+    "<thead><tr><th>Late by</th><th>Penalty (standard sets)</th></tr></thead>",
+    "<tbody>",
+    "<tr><td>5 minutes or less</td><td>Loss of toss plus 1 game</td></tr>",
+    "<tr><td>More than 15 minutes</td><td>Default</td></tr>",
+    "</tbody></table>",
+    "<p>The steps in between, and short-set formats, are in Friend at Court, Table 16. If your player can't play, tell the tournament; withdrawals without a good reason can bring suspension points.</p>",
+    "<h2>5. Your job is to cheer</h2>",
+    "<p>No coaching during the match and no line calls from the fence: \"No spectator has a part in a match.\" Cheer between points. More on that in <a href=\"/videos/tennis-parent-match-day-rules/\">match-day rules for parents</a> and <a href=\"/videos/bad-line-call-junior-tennis/\">what to do about a bad line call</a>.</p>"
+  ],
+  "sources": [
+    {"title": "USTA Membership plans", "url": "https://www.usta.com/en/home/membership/all-plans.html", "supports": "Junior plan, 18 and under, $0"},
+    {"title": "USTA National Junior Tournament Regulations 2026 (PDF)", "url": "https://www.usta.com/content/dam/usta/2026-pdfs/usta-natitonal-jr-regulations-asof20260101.pdf", "supports": "membership required (V.A); age 11 or 10-and-Under progression (V.B); Level 7 format, one day, four matches, green ball 12U (III.E); withdrawals and suspension points (VIII.G)"},
+    {"title": "USTA Junior Circuit", "url": "https://www.usta.com/en/home/play/youth-tennis/programs/national/usta-junior-circuit.html", "supports": "no national ranking points; half day, 2–4 matches; ball colours; team play first"},
+    {"title": "USTA Junior Competitive Pathway", "url": "https://www.usta.com/en/home/play/youth-tennis/programs/national/the-usta-junior-competitive-pathway.html", "supports": "Levels 1–7; tournament search on PlayTennis"},
+    {"title": "USTA Junior Points Table 2026 (PDF)", "url": "https://www.usta.com/content/dam/usta/2026-pdfs/jr-points-table-2026.pdf", "supports": "Level 7 points per win"},
+    {"title": "USTA Friend at Court 2026 (PDF)", "url": "https://www.usta.com/content/dam/usta/officiating/friendatcourt.pdf", "supports": "check-in (Reg IV.A.2); lateness penalties (Table 16); The Code §16"},
+    {"title": "USTA Midwest: Tournament Parent Guide (PDF)", "url": "https://www.usta.com/content/dam/usta/sections/midwest/pdfs/junior/2022/TournamentParentGuide.pdf", "supports": "what to pack; check in 15 minutes early; no coaching; cheering"}
+  ],
+  "related": ["26-usta-points", "27-match-day", "29-bad-line-calls", "21-utr-dropped-after-win"]
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "bad-line-call-junior-tennis",
+  "title": "Bad Line Call in Junior Tennis: What Can a Parent Do?",
+  "description": "In unofficiated junior matches the players make the calls and parents may not step in. What The Code says, what USTA sections tell parents, and what your player can do.",
+  "updated": "2026-12-12",
+  "section": "junior",
+  "section_title": "Junior tennis",
+  "maindraw": true,
+  "answer": [
+    "<p>About the call itself: nothing. In a match without officials each player calls the balls on their own side, and \"no spectator has a part in a match.\" USTA Northern California tells parents not to talk to the opponent, not to talk to their child about it during the match, and not to ask for an umpire themselves.</p>",
+    "<p>The player can. Facing a pattern of bad calls, the player may contact an official, and may refuse to play until one comes. Your job is to teach that before match day.</p>"
+  ],
+  "body": [
+    "<h2>What The Code says about calls</h2>",
+    "<table>",
+    "<thead><tr><th>Rule</th><th>The Code (Friend at Court 2026)</th></tr></thead>",
+    "<tbody>",
+    "<tr><td>Who calls</td><td>A player calls all shots landing on, or aimed at, their own side (§5)</td></tr>",
+    "<tr><td>On the line</td><td>\"A ball 99% out is still 100% good\" (§7)</td></tr>",
+    "<tr><td>When to call out</td><td>Only when the player clearly sees space between the ball and the line (§7)</td></tr>",
+    "<tr><td>Doubt</td><td>The opponent gets the benefit of any doubt (§6)</td></tr>",
+    "<tr><td>Changing a call</td><td>A player who becomes unsure must reverse an out call; the point goes to the opponent (§12)</td></tr>",
+    "<tr><td>Spectators</td><td>A player must not ask a spectator for help with a call (§16)</td></tr>",
+    "<tr><td>Bad calls</td><td>For a pattern of bad calls the player may contact an official, and may refuse to play until one responds (§41)</td></tr>",
+    "</tbody></table>",
+    "<p>The Code applies in every match without officials; USTA's junior regulations say so directly. A bad call made in retaliation for the opponent's calls is itself a code violation.</p>",
+    "<h2>What your player can do</h2>",
+    "<ol>",
+        "<li>If it keeps happening, leave the racket on the court, go to the tournament desk, and ask for an umpire (USTA NorCal's advice). In Southern California: raise the racket for an official.</li>",
+    "<li>Keep playing their own calls fairly. Retaliating is a violation.</li>",
+    "</ol>",
+    "<p>One call is not a pattern; The Code ties the right to stop play to a pattern of bad calls.</p>",
+    "<h2>What a parent can do</h2>",
+    "<ul>",
+    "<li><b>Before:</b> rehearse the steps above with your player.</li>",
+    "<li><b>During:</b> stay out of it. USTA Texas: \"it is up to the players to request an official. You are an observer.\" Stepping in can cost your child a point; Texas lists point, then game, then default.</li>",
+    "<li><b>After:</b> a parent who sees a violation may file a written grievance under the USTA regulations.</li>",
+    "</ul>",
+    "<blockquote>\"While you might feel that your child is being cheated, he or she may not.\"<cite>USTA Northern California, Tournament Parent 101</cite></blockquote>",
+    "<p>More match-day rules for parents: <a href=\"/videos/tennis-parent-match-day-rules/\">is calling out the score coaching?</a></p>"
+  ],
+  "sources": [
+    {"title": "USTA Friend at Court 2026 (PDF): The Code and USTA Regulations", "url": "https://www.usta.com/content/dam/usta/officiating/friendatcourt.pdf", "supports": "The Code §5, §6, §7, §12, §16, §41; Reg IV.B (The Code applies); Table 14 (retaliatory calls); grievances"},
+    {"title": "USTA National Junior Tournament Regulations 2026 (PDF)", "url": "https://www.usta.com/content/dam/usta/2026-pdfs/usta-natitonal-jr-regulations-asof20260101.pdf", "supports": "in matches without officials, The Code shall be observed"},
+    {"title": "USTA Northern California: Tournament Parent 101", "url": "https://www.usta.com/en/home/play/youth-tennis/programs/northerncalifornia/tournament-parent-101.html", "supports": "what parents cannot do; leave the racket, go to the desk, request an umpire; coach beforehand; \"you might feel cheated\""},
+    {"title": "USTA Texas: Code of Conduct for Parents/Guardians (PDF)", "url": "https://www.usta.com/content/dam/usta/sections/texas/pdf/CODE%20OF%20CONDUCT.pdf", "supports": "players request officials; parents are observers; point, game, default"},
+    {"title": "USTA Southern California: Tournament Parent Guide, Sept 2025 (PDF)", "url": "https://ustasocal.com/wp-content/uploads/2025/09/SoCal-Tournament-Parent-Guide.pdf", "supports": "raise the racket for an official"}
+  ],
+  "related": ["27-match-day", "31-first-usta-tournament", "49-drive-to-match", "26-usta-points"]
+}

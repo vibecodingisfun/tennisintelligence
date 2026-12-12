@@ -1,0 +1,45 @@
+{
+  "slug": "utr-went-down-after-a-win",
+  "title": "Why Did My Junior's UTR Go Down After a Win?",
+  "description": "UTR scores games won against an expected share, not wins. Why a 7-5 7-6 win can lower a rating, the other reasons a UTR moves, and what Universal Tennis says helps.",
+  "updated": "2026-12-12",
+  "section": "junior",
+  "section_title": "Junior tennis",
+  "maindraw": true,
+  "answer": [
+    "<p>UTR does not look at who won. It looks at the <b>share of games</b> each player won, compared with the share the rating gap predicted. Win by less than expected and that match's rating comes out below the player's UTR, so the average can dip, even after a win.</p>",
+    "<p>One match is one of up to 30 in the average, so a single result usually moves it only a little.</p>"
+  ],
+  "body": [
+    "<h2>The example in the video</h2>",
+    "<p>A player rated 8.0 beats a player rated 6.5, <b>7-5 7-6</b>. That is 14 of 25 games, or 56%. With a 1.5 gap, the algorithm expects the 8.0 to win most of the games, so 56% is below what it expected. The match rating she gets is lower than 8.0, and her UTR moves down a little: 8.02 to 7.98 in the video. Universal Tennis does not publish the exact expected share; the numbers here are an illustration.</p>",
+    "<table>",
+    "<thead><tr><th>Step</th><th>What UTR does</th></tr></thead>",
+    "<tbody>",
+    "<tr><td>1</td><td>Takes the rating gap between the two players</td></tr>",
+    "<tr><td>2</td><td>Sets an expected share of total games for each</td></tr>",
+    "<tr><td>3</td><td>Compares the games actually won (14 of 25 = 56%)</td></tr>",
+    "<tr><td>4</td><td>Gives each player a match rating and a match weight</td></tr>",
+    "<tr><td>5</td><td>Averages up to 30 recent match ratings from the last 12 months, by weight</td></tr>",
+    "</tbody></table>",
+    "<blockquote>\"If a player wins a lower percent of games than expected, their match rating goes down.\"<cite>UTR Sports Help Center, FAQ: Algorithm</cite></blockquote>",
+    "<h2>Other reasons a UTR moves</h2>",
+    "<ul>",
+    "<li><b>An old great result drops off.</b> Only matches from the last 12 months count, and older matches slowly lose weight. When a better-than-usual result falls off, the average falls.</li>",
+    "<li><b>Past opponents' ratings fall.</b> Each match rating depends on the opponent's rating, so if earlier opponents drop, the player's rating can drop too, on a day with no tennis.</li>",
+    "<li><b>Lopsided matches don't count.</b> When the gap is more than 2.00 and the higher-rated player wins as expected, the match is left out of the calculation. If the lower-rated player wins, it counts.</li>",
+    "<li><b>New players swing more.</b> One match gives a projected rating; after about five matches the rating becomes reliable.</li>",
+    "<li><b>Timing.</b> The algorithm updates once every 24 hours, so a result may not show the same day.</li>",
+    "</ul>",
+    "<h2>What actually helps</h2>",
+    "<p>Universal Tennis puts it plainly: the key is \"playing well and exceeding expectations, not who you play.\" Winning more games than the gap predicts, against anyone, is what raises the rating. For the USTA side of the picture, which counts tournament results and not games, see <a href=\"/videos/usta-best-6-tournaments/\">why only 6 tournaments count</a>.</p>"
+  ],
+  "sources": [
+    {"title": "UTR Sports Help Center: How is the UTR Rating calculated?", "url": "https://support.universaltennis.com/en/support/solutions/articles/9000151894", "supports": "weighted average of up to 30 recent match ratings; last 12 months; expected percentage of games from the rating difference; match rating and match weight"},
+    {"title": "UTR Sports Help Center: FAQ: Algorithm", "url": "https://support.universaltennis.com/en/support/solutions/articles/9000233354", "supports": "lower share of games than expected lowers the match rating; updates every 24 hours; exceeding expectations is what raises a UTR"},
+    {"title": "UTR Sports Help Center: Great results, but my rating didn't go up", "url": "https://support.universaltennis.com/support/solutions/articles/9000153970", "supports": "older results falling off; opponents' declining ratings; a few new matches have little impact"},
+    {"title": "UTR Sports Help Center: Why are matches with a difference of more than 2.00 excluded?", "url": "https://support.universaltennis.com/en/support/solutions/articles/9000151961", "supports": "matches with a gap over 2.00 excluded when the higher-rated player wins"},
+    {"title": "UTR Sports Help Center: Projected rating", "url": "https://support.universaltennis.com/en/support/solutions/articles/9000151963", "supports": "one match gives a projected rating; reliable after about five matches"}
+  ],
+  "related": ["26-usta-points", "31-first-usta-tournament", "49-drive-to-match", "29-bad-line-calls"]
+}

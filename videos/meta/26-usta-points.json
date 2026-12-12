@@ -1,0 +1,42 @@
+{
+  "slug": "usta-best-6-tournaments",
+  "title": "Why Only 6 of a Junior's USTA Tournaments Count",
+  "description": "USTA junior standings add the best 6 singles tournaments and 15% of the best 6 doubles over 12 months. A worked example shows why a new result can add far less than it earned.",
+  "updated": "2026-12-12",
+  "section": "junior",
+  "section_title": "Junior tennis",
+  "maindraw": true,
+  "answer": [
+    "<p>A junior's USTA national standing adds up only the <b>best 6 singles tournaments</b>, plus <b>15% of the best 6 doubles</b>, plus singles bonus points, from the last 12 months. Every other result is still on the record, but it does not count.</p>",
+    "<p>So a new result helps only by how much it beats the player's sixth-best result. Earn 90 points when your sixth best is 70, and the standing goes up by 20, not 90.</p>"
+  ],
+  "body": [
+    "<h2>A worked example</h2>",
+    "<p>These are made-up numbers, the same ones as in the video. They are kept close to real tables: a Level 5 champion earns 300 in the 2026 table, a finalist 225.</p>",
+    "<table>",
+    "<thead><tr><th>Part</th><th>Results that count</th><th class=\"num\">Points</th></tr></thead>",
+    "<tbody>",
+    "<tr><td>Singles, best 6</td><td>300, 225, 180, 135, 90, 70</td><td class=\"num\">1,000</td></tr>",
+    "<tr><td>Doubles, best 6</td><td>120, 90, 70, 60, 40, 20 = 400, × 15%</td><td class=\"num\">60</td></tr>",
+    "<tr><td><b>Standing</b></td><td></td><td class=\"num\"><b>1,060</b></td></tr>",
+    "<tr><td>New tournament: 90</td><td>It replaces the 70, the sixth best</td><td class=\"num\">+20</td></tr>",
+    "<tr><td><b>New standing</b></td><td></td><td class=\"num\"><b>1,080</b></td></tr>",
+    "</tbody></table>",
+    "<p>The five singles results below the top 6 add nothing until one of the top 6 drops off. That happens after 12 months: standings use a rolling 12-month window, and USTA publishes the National Standings Lists every week.</p>",
+    "<h2>What the video leaves out</h2>",
+    "<ul>",
+    "<li><b>Bonus points</b> come from singles wins over top-500 players. They stay attached to the tournament where they were won, so if that tournament is not in the best 6, its bonus points do not count either. Doubles wins earn no bonus points.</li>",
+    "<li><b>Points from other age divisions.</b> Points earned playing up in an older division count toward the younger division's standing, as long as the player has played a National Ranking Tournament in that younger division. And 20% of the points earned in a division count toward the next-older division.</li>",
+    "<li><b>Standing is not ranking.</b> USTA uses \"standing\" for the rolling 12 months and \"ranking\" for one division over a January–December calendar year.</li>",
+    "<li><b>Ties</b> on a standings list go first to the player whose best result is higher, then second best, and so on through the sixth; then total bonus points; then a random draw number.</li>",
+    "</ul>",
+    "<blockquote>\"Only the results from the best 6 of each will be used in the PPR Calculation.\"<cite>USTA National Junior Ranking System 2026, \"Best 6\"</cite></blockquote>",
+    "<h2>What this means for planning</h2>",
+    "<p>Before entering a tournament, look at the player's sixth-best singles result. A tournament can only raise the standing by what a good finish there beats that sixth result by, and only until the older result in the top 6 drops off. The <a href=\"/usta/#points\">points tables</a> show what each round is worth at each level.</p>"
+  ],
+  "sources": [
+    {"title": "USTA National Junior Ranking System 2026 (PDF)", "url": "https://www.usta.com/content/dam/usta/2026-pdfs/2026-usta-national-junior-rankings.pdf", "supports": "best 6 singles + 15% of best 6 doubles + bonus points; rolling 12 months; weekly lists; bonus points attached to their tournament; counting up and down; standing vs ranking; tie-breaks"},
+    {"title": "USTA Junior Points Table 2026 (PDF)", "url": "https://www.usta.com/content/dam/usta/2026-pdfs/jr-points-table-2026.pdf", "supports": "Level 5 champion 300, finalist 225 (used to keep the example realistic)"}
+  ],
+  "related": ["31-first-usta-tournament", "21-utr-dropped-after-win", "49-drive-to-match", "27-match-day"]
+}

@@ -227,6 +227,30 @@ section { width: min(var(--max), 100%); margin: 0 auto; padding-inline: var(--pa
 .wta .num { color: var(--hard); }
 
 /* Later / more chapters */
+/* Home: latest videos (block written by tools/build-videos.py) */
+.home-videos { padding-bottom: clamp(36px, 6vw, 80px); }
+.hv-grid { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; }
+.hv-grid a { display: grid; gap: 10px; text-decoration: none; }
+.hv-thumb {
+  position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden;
+  border: 1px solid var(--rule-strong); background: var(--ink); box-shadow: 4px 4px 0 var(--rule);
+}
+.hv-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s var(--ease); }
+.hv-grid a:hover .hv-thumb img { transform: scale(1.03); }
+.hv-len {
+  position: absolute; right: 8px; bottom: 8px; padding: 2px 6px; background: rgba(16, 33, 23, 0.82); color: var(--paper);
+  font-family: var(--label); font-weight: 700; font-size: 10px; letter-spacing: 0.08em;
+}
+.hv-len:empty { display: none; }
+.hv-grid b { font-family: var(--serif); font-weight: 400; font-size: 20px; line-height: 1.12; letter-spacing: -0.01em; }
+.hv-grid a:hover b { text-decoration: underline; text-decoration-color: var(--ball-deep); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.home-videos .actions { margin-top: 28px; }
+@media (max-width: 720px) {
+  .hv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .hv-grid b { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .hv-thumb img { transition: none; } .hv-grid a:hover .hv-thumb img { transform: none; } }
+
 .later { padding-top: 22px; padding-bottom: clamp(36px, 6vw, 72px); border-top: 1px solid var(--rule-strong); }
 .later ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--rule-strong); }
 .later li { margin: 0; }

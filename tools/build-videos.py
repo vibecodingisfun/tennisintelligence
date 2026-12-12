@@ -105,7 +105,7 @@ def card(v):
     for p in ("tiktok", "instagram", "x"):
         if p in v["others"]:
             links.append(f'<a href="{e(v["others"][p])}">{OTHER[p]}</a>')
-    return f"""      <li class="vid-card{' vid-card-long' if v['long'] else ''}">
+    return f"""      <li id="v-{v['key']}" class="vid-card{' vid-card-long' if v['long'] else ''}">
         <button type="button" class="vid-play" data-id="{v['id']}" aria-label="Play: {e(v['title'])}">
           <img src="{thumb}" alt="" loading="lazy" width="{480 if v['long'] else 405}" height="{360 if v['long'] else 720}" onerror="this.onerror=null;this.src='{fallback}'">
           <span class="vid-len">{fmt_len(v['secs']) if v['secs'] else ''}</span>
@@ -201,8 +201,8 @@ def page(vids):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=22">
-<link rel="stylesheet" href="../assets/videos.css?v=4">
+<link rel="stylesheet" href="../assets/site.css?v=23">
+<link rel="stylesheet" href="../assets/videos.css?v=5">
 <script type="application/ld+json">
 {jsonld(vids)}
 </script>
@@ -264,6 +264,43 @@ document.addEventListener("click", function (e) {{
 """
 
 
+HOME = SITE / "index.html"
+HOME_START = "  <!-- videos:start (written by tools/build-videos.py) -->\n"
+HOME_END = "  <!-- videos:end -->"
+
+
+def home_block(vids):
+    e = html.escape
+    latest = [v for v in vids if not v["long"]][:4]
+    cards = "\n".join(f"""        <li><a href="videos/#v-{v['key']}">
+          <span class="hv-thumb"><img src="https://i.ytimg.com/vi/{v['id']}/oar2.jpg" alt="" loading="lazy" width="405" height="720" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg'"><span class="hv-len">{fmt_len(v['secs']) if v['secs'] else ''}</span></span>
+          <b>{e(v['title'])}</b>
+        </a></li>""" for v in latest)
+    return f"""  <section class="home-videos" aria-labelledby="home-videos-title" data-reveal>
+    <div class="section-head">
+      <p class="kicker">Videos · <span class="num">{len(vids)}</span> explainers</p>
+      <h2 id="home-videos-title">Tennis, explained in a minute.</h2>
+    </div>
+    <ul class="hv-grid">
+{cards}
+    </ul>
+    <p class="actions">
+      <a class="button" href="videos/">All {len(vids)} videos by topic <span aria-hidden="true">→</span></a>
+    </p>
+  </section>
+"""
+
+
+def write_home(vids):
+    s = HOME.read_text(encoding="utf-8")
+    a, b = s.find(HOME_START), s.find(HOME_END)
+    if a < 0 or b < a:
+        print("build-videos: WARNING videos markers not found in index.html; home block not updated")
+        return
+    s = s[:a + len(HOME_START)] + home_block(vids) + s[b:]
+    HOME.write_text(s, encoding="utf-8")
+
+
 def main():
     if not POSTS.exists():
         print(f"build-videos: {POSTS} not found; keeping the committed videos/index.html")
@@ -273,6 +310,7 @@ def main():
         sys.exit("build-videos: no public YouTube explainers found")
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(page(vids), encoding="utf-8")
+    write_home(vids)
     print(f"build-videos: {len(vids)} videos ({sum(v['long'] for v in vids)} long) -> {OUT.relative_to(SITE)}")
 
 

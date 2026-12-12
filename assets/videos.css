@@ -103,3 +103,5 @@
   .vid-card-long { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .vid-card-long > .vid-play, .vid-card-long > .vid-frame { grid-row: auto; }
 }
+.vid-card { scroll-margin-top: 20px; }
+.vid-card:target .vid-play { outline: 3px solid var(--ball); outline-offset: 3px; }

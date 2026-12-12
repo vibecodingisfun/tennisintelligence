@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""Builds videos/index.html from the short-video posting log.
+
+Reads posts.csv from the social-media-video repo (override with POSTS_CSV) and keeps
+YouTube uploads that are public and belong to a general tennis video (a folder named
+YYYY-MM-DD-NN-keyword at the root of that repo; MainDraw promos live elsewhere and are left out).
+Run from anywhere: python3 tools/build-videos.py
+"""
+import csv
+import html
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parent.parent
+VIDEO_REPO = Path(os.environ.get("VIDEO_REPO", Path.home() / "Developer/social-media-video"))
+POSTS = Path(os.environ.get("POSTS_CSV", VIDEO_REPO / "_data/posts.csv"))
+OUT = SITE / "videos/index.html"
+CATS = SITE / "tools/video-categories.json"
+LONG_S = 180  # longer than this is a long video (16:9), not a Short
+
+FOLLOW = [
+    ("TikTok", "https://www.tiktok.com/@maindraw.tennis"),
+    ("Instagram", "https://www.instagram.com/maindrawtennis/"),
+    ("X", "https://x.com/maindraw_tennis"),
+]
+OTHER = {"tiktok": "TikTok", "instagram": "Instagram", "x": "X"}
+
+
+def explainer_keys():
+    keys = set()
+    for p in VIDEO_REPO.iterdir():
+        m = re.match(r"^\d{4}-\d{2}-\d{2}-(\d+-.+)$", p.name)
+        if p.is_dir() and m:
+            keys.add(m.group(1))
+    return keys
+
+
+def clean_title(t):
+    t = re.sub(r"\s*#shorts\b", "", t, flags=re.I)
+    t = re.sub(r"\s*\((re-cut|first upload)\)$", "", t)
+    return t.strip()
+
+
+def load():
+    keys = explainer_keys()
+    rows = list(csv.DictReader(POSTS.open(encoding="utf-8")))
+    others = {}
+    for r in rows:
+        if r["platform"] in OTHER and r["status"] == "public" and r["url"]:
+            others.setdefault(r["video"], {}).setdefault(r["platform"], r["url"])
+    vids = {}
+    for r in rows:
+        if r["platform"] != "youtube" or r["status"] != "public" or r["video"] not in keys:
+            continue
+        if not r["platform_id"] or not r["posted_et"]:
+            continue
+        prev = vids.get(r["video"])
+        if prev and prev["posted_et"] >= r["posted_et"]:
+            continue
+        vids[r["video"]] = r
+    out = []
+    for v, r in vids.items():
+        try:
+            secs = float(r["length_s"] or 0)
+        except ValueError:
+            secs = 0
+        out.append({
+            "key": v,
+            "id": r["platform_id"],
+            "title": clean_title(r["title"]),
+            "date": r["posted_et"][:10],
+            "posted": r["posted_et"],
+            "secs": secs,
+            "long": secs > LONG_S,
+            "others": others.get(v, {}),
+        })
+    out.sort(key=lambda x: x["posted"], reverse=True)
+    return out
+
+
+def fmt_len(s):
+    s = int(round(s))
+    return f"{s // 60}:{s % 60:02d}"
+
+
+def fmt_date(d):
+    y, m, dd = d.split("-")
+    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    return f"{int(dd)} {months[int(m) - 1]} {y}"
+
+
+def iso_dur(s):
+    s = int(round(s))
+    return f"PT{s // 60}M{s % 60}S"
+
+
+def card(v):
+    e = html.escape
+    thumb = f"https://i.ytimg.com/vi/{v['id']}/{'hqdefault' if v['long'] else 'oar2'}.jpg"
+    fallback = f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg"
+    links = [f'<a href="https://www.youtube.com/{"watch?v=" if v["long"] else "shorts/"}{v["id"]}">YouTube</a>']
+    for p in ("tiktok", "instagram", "x"):
+        if p in v["others"]:
+            links.append(f'<a href="{e(v["others"][p])}">{OTHER[p]}</a>')
+    return f"""      <li class="vid-card{' vid-card-long' if v['long'] else ''}">
+        <button type="button" class="vid-play" data-id="{v['id']}" aria-label="Play: {e(v['title'])}">
+          <img src="{thumb}" alt="" loading="lazy" width="{480 if v['long'] else 405}" height="{360 if v['long'] else 720}" onerror="this.onerror=null;this.src='{fallback}'">
+          <span class="vid-len">{fmt_len(v['secs']) if v['secs'] else ''}</span>
+          <span class="vid-icon" aria-hidden="true"></span>
+        </button>
+        {'<p class="kicker vid-kind">Long video · ' + fmt_len(v['secs']) + '</p>' if v['long'] else ''}<h3>{e(v['title'])}</h3>
+        <p class="vid-meta"><time datetime="{v['date']}">{fmt_date(v['date'])}</time> · {' · '.join(links)}</p>
+      </li>"""
+
+
+def jsonld(vids):
+    items = []
+    for i, v in enumerate(vids, 1):
+        items.append({
+            "@type": "ListItem", "position": i,
+            "item": {
+                "@type": "VideoObject",
+                "name": v["title"],
+                "description": v["title"],
+                "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg",
+                "uploadDate": v["posted"].replace(" ", "T") + ":00-05:00",
+                "duration": iso_dur(v["secs"]) if v["secs"] else None,
+                "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}",
+                "contentUrl": f"https://www.youtube.com/watch?v={v['id']}",
+            },
+        })
+    for it in items:
+        it["item"] = {k: x for k, x in it["item"].items() if x is not None}
+    data = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": items}
+    return json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
+
+
+NAV = [("Home", "../"), ("Plots", "../plots/"), ("Topics", "../topics/"), ("Radar", "../radar/"),
+       ("Styles", "../styles/"), ("Data", "../data/"), ("USTA", "../usta/"), ("Videos", "./"),
+       ("MainDraw", "../maindraw/")]
+
+
+def nav(label):
+    lines = []
+    for name, href in NAV:
+        cur = ' aria-current="page"' if name == "Videos" else ""
+        lines.append(f'    <a href="{href}"{cur}>{name}</a>')
+    return f'  <nav class="site-nav" aria-label="{label}">\n' + "\n".join(lines) + "\n  </nav>"
+
+
+def sections(vids):
+    cfg = json.loads(CATS.read_text(encoding="utf-8"))["sections"]
+    by_key = {v["key"]: v for v in vids}
+    used, out = set(), []
+    for c in cfg:
+        items = [by_key[k] for k in c["videos"] if k in by_key]
+        used.update(v["key"] for v in items)
+        if items:
+            out.append({**c, "items": items})
+    rest = [v for v in vids if v["key"] not in used]
+    if rest:
+        print("build-videos: WARNING no section for: " + ", ".join(v["key"] for v in rest)
+              + " (add them to tools/video-categories.json)")
+        out.append({"id": "more", "title": "More videos", "blurb": "", "items": rest})
+    return out
+
+
+def section_html(c):
+    e = html.escape
+    blurb = f'\n      <p class="vid-blurb">{e(c["blurb"])}</p>' if c["blurb"] else ""
+    return f"""  <section class="vid-section" id="{c['id']}" aria-labelledby="{c['id']}-title">
+    <header class="vid-head">
+      <h2 id="{c['id']}-title">{e(c['title'])} <span class="num">{len(c['items'])}</span></h2>{blurb}
+    </header>
+    <ul class="vid-grid">
+{chr(10).join(card(v) for v in c['items'])}
+    </ul>
+  </section>"""
+
+
+def page(vids):
+    secs = sections(vids)
+    follow = " · ".join(f'<a href="{u}">{n}</a>' for n, u in FOLLOW)
+    chips = "\n".join(
+        f'      <li><a href="#{c["id"]}">{html.escape(c["title"])} <span class="num">{len(c["items"])}</span></a></li>'
+        for c in secs)
+    body = "\n\n".join(section_html(c) for c in secs)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videos · Tennis Intelligence</title>
+<meta name="description" content="Short tennis explainers: scoring, rules, rankings, equipment, junior tennis and the numbers behind the pros. {len(vids)} videos by topic.">
+<link rel="canonical" href="https://tennisintelligence.org/videos/">
+<meta name="theme-color" content="#f4efe4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=21">
+<link rel="stylesheet" href="../assets/videos.css?v=4">
+<script type="application/ld+json">
+{jsonld(vids)}
+</script>
+</head>
+<body class="videos-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="brand-block">
+    <a class="brand" href="../">
+      <svg class="mark" viewBox="0 0 54 30" aria-hidden="true">
+        <rect x="1" y="1" width="52" height="28"></rect>
+        <line x1="27" y1="1" x2="27" y2="29"></line>
+        <rect x="13" y="6" width="28" height="18"></rect>
+        <line x1="13" y1="15" x2="41" y2="15"></line>
+      </svg>
+      <span>Tennis Intelligence</span>
+    </a>
+    <p class="issue">A tennis data journal · short explainers on video</p>
+  </div>
+{nav("Site")}
+</header>
+
+<main id="main">
+  <section class="opener" aria-labelledby="videos-title">
+    <p class="kicker">Videos · <span class="num">{len(vids)}</span> explainers</p>
+    <h1 id="videos-title">Tennis, explained in a <em>minute</em>.</h1>
+    <p class="pitch">Short explainers on scoring, rules, rankings, gear, junior tennis and the numbers behind the pros. Grouped by topic, related videos side by side. Tap a video to play it here.</p>
+    <p class="pitch-note">Also on {follow}.</p>
+  </section>
+
+  <nav class="vid-jump" aria-label="Video topics">
+    <ul>
+{chips}
+    </ul>
+  </nav>
+
+{body}
+</main>
+
+<footer class="footer">
+  <p class="credit">Videos play from YouTube (privacy-enhanced mode: nothing loads from YouTube until you press play). Support: <a href="mailto:admin@tennisintelligence.org">admin@tennisintelligence.org</a>.</p>
+{nav("Footer")}
+</footer>
+<script>
+document.addEventListener("click", function (e) {{
+  var b = e.target.closest(".vid-play");
+  if (!b) return;
+  var f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&playsinline=1&rel=0";
+  f.title = b.getAttribute("aria-label").replace(/^Play: /, "");
+  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.allowFullscreen = true;
+  f.className = "vid-frame";
+  b.replaceWith(f);
+}});
+</script>
+</body>
+</html>
+"""
+
+
+def main():
+    if not POSTS.exists():
+        print(f"build-videos: {POSTS} not found; keeping the committed videos/index.html")
+        return
+    vids = load()
+    if not vids:
+        sys.exit("build-videos: no public YouTube explainers found")
+    OUT.parent.mkdir(exist_ok=True)
+    OUT.write_text(page(vids), encoding="utf-8")
+    print(f"build-videos: {len(vids)} videos ({sum(v['long'] for v in vids)} long) -> {OUT.relative_to(SITE)}")
+
+
+if __name__ == "__main__":
+    main()

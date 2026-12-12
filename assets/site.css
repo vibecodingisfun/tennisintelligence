@@ -62,7 +62,7 @@ a { color: inherit; }
   margin: 0 auto;
   padding: 22px var(--pad) 16px;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   gap: 18px 28px;
   border-bottom: 1px solid var(--rule-strong);
@@ -403,7 +403,6 @@ button.save:disabled { opacity: 0.5; cursor: progress; }
   .toc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
 @media (max-width: 900px) {
-  .masthead { grid-template-columns: 1fr auto; }
   .hero { grid-template-columns: minmax(0, 1fr); }
   .later ul { grid-template-columns: minmax(0, 1fr); }
   .hero-court { width: min(70%, 300px); justify-self: end; margin-top: -10px; }

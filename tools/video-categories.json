@@ -1,0 +1,67 @@
+{
+  "_note": "Sections of /videos/, in page order. Videos show in the order listed (story order: a long video first, then its Shorts in sequence; related videos side by side). Each key is NN-keyword from the social-media-video repo. A new video not listed here goes to 'More videos' and tools/build-videos.py prints a warning: add it next to its related videos.",
+  "sections": [
+    {
+      "id": "junior",
+      "title": "Junior tennis & parents",
+      "blurb": "USTA rankings, UTR, first tournaments, match days and the ride home.",
+      "videos": [
+        "21-utr-dropped-after-win",
+        "26-usta-points",
+        "31-first-usta-tournament",
+        "49-drive-to-match",
+        "27-match-day",
+        "29-bad-line-calls",
+        "22-ride-home",
+        "34-three-parents"
+      ]
+    },
+    {
+      "id": "health",
+      "title": "Growth, sleep & training load",
+      "blurb": "What pediatric research says about growing players: hours, sleep and size.",
+      "videos": [
+        "39-growth-long",
+        "42-sleep-math",
+        "43-tennis-hours",
+        "44-head-taller"
+      ]
+    },
+    {
+      "id": "pros",
+      "title": "The pros, by the numbers",
+      "blurb": "Match data and lab studies: serves, drop shots, pressure, spin and grunts.",
+      "videos": [
+        "20-age-19-vs-22",
+        "30-serve-free-points",
+        "25-bp-double-faults",
+        "41-second-serve",
+        "24-drop-shots",
+        "40-grunting"
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "Rules, scoring & gear",
+      "blurb": "Why tennis counts 15-30-40, when balls change, and what the gear really does.",
+      "videos": [
+        "57-tennis-ball-life",
+        "23-new-balls",
+        "19-why-15-30-40",
+        "28-dampeners"
+      ]
+    },
+    {
+      "id": "spaghetti",
+      "title": "The banned spaghetti racket",
+      "blurb": "A 1977 racket so good the rules had to change. One long video and four Shorts.",
+      "videos": [
+        "35-banned-racket-long",
+        "32-spaghetti-racket",
+        "36-spin-numbers",
+        "37-fence-lob",
+        "38-seven-words"
+      ]
+    }
+  ]
+}

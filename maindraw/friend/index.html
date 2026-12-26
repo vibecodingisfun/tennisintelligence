@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A friend sent you 25% off MainDraw</title>
+  <meta name="description" content="New subscribers get 25% off the first year of a MainDraw yearly plan with the code FRIEND25.">
+  <meta name="robots" content="noindex">
+  <meta name="apple-itunes-app" content="app-id=6810411828">
+  <link rel="canonical" href="https://tennisintelligence.org/maindraw/friend/">
+  <link rel="icon" href="../assets/icon.png" type="image/png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tennis Intelligence">
+  <meta property="og:title" content="A friend sent you 25% off MainDraw">
+  <meta property="og:description" content="The junior tennis parent's app. New subscribers get 25% off the first year of a yearly plan.">
+  <meta property="og:url" content="https://tennisintelligence.org/maindraw/friend/">
+  <meta property="og:image" content="https://tennisintelligence.org/maindraw/assets/roster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=2">
+  <style>
+    body { background: var(--court); }
+    .friend { max-width: 38rem; margin: 0 auto; padding: 2.5rem 6vw 4rem; color: var(--line); }
+    .friend h1 { font-size: clamp(2.2rem, 8vw, 3.4rem); }
+    .friend h2 { font-size: 1.35rem; margin: 2.2rem 0 0.8rem; }
+    .friend a:not(.store-badge):not(.store-play) { color: var(--ball); }
+    .code { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 1.1rem; border: 1px dashed var(--ball); border-radius: var(--radius); }
+    .code strong { font-family: var(--cond); font-size: 1.7rem; letter-spacing: 0.08em; user-select: all; -webkit-user-select: all; }
+    .code button { font: 600 1rem var(--sans); min-height: 44px; padding: 0 1.2rem; border: 0; border-radius: 999px; background: var(--ball); color: var(--ink); cursor: pointer; }
+    .steps { margin: 0; padding-left: 1.3rem; }
+    .steps li { margin-bottom: 0.7rem; }
+    .small { font-size: 0.88rem; color: color-mix(in srgb, var(--line) 78%, #6f8a78); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/maindraw/">
+      <img src="../assets/icon.png" width="36" height="36" alt="">
+      <span>MainDraw</span>
+    </a>
+  </header>
+
+  <main class="friend">
+    <p class="eyebrow">From a friend</p>
+    <h1>25% off your first year</h1>
+    <p class="lede">MainDraw is an app for junior tennis parents. It looks up National Ranking, WTN and UTR on a USTA Players list, and scores your child's matches.</p>
+
+    <div class="code">
+      <strong id="code">FRIEND25</strong>
+      <button type="button" id="copy" aria-live="polite">Copy</button>
+    </div>
+    <p class="small">For new subscribers, on a yearly plan.</p>
+
+    <h2>How to use it</h2>
+    <ol class="steps">
+      <li>Get the app, or open it if you have it.</li>
+      <li>On Home, tap “Have a friend's code?”. If you don't see it, tap View plans.</li>
+      <li>Enter FRIEND25, tap Apply, then pick a yearly plan.</li>
+    </ol>
+    <div class="store-row">
+      <a class="store-badge" data-store="ios" href="https://apps.apple.com/us/app/maindraw/id6810411828">
+        <img src="../assets/app-store-badge-white.svg" width="168" height="56" alt="Download on the App Store">
+      </a>
+      <a class="store-play" data-store="android" href="https://play.google.com/store/apps/details?id=com.botao.maindraw">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17l14-8.5z"/></svg>
+        <span><small>Get it on</small><strong>Google Play</strong></span>
+      </a>
+    </div>
+
+    <div data-store="ios">
+      <h2>Ready to subscribe on iPhone?</h2>
+      <p><a href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6810411828&amp;code=FRIEND25B">Open the Basic yearly offer in the App Store</a>. No code to type. Apple shows the price before you confirm, and you pay today.</p>
+    </div>
+
+    <p class="small">After the first year the plan renews at the normal price unless you cancel. Billed by the App Store or Google Play. Don't enter FRIEND25 in the store itself; it only works inside the app. The offer may end at any time.</p>
+    <p class="small">If a button doesn't open, open this page in Safari or Chrome.</p>
+    <p class="small">Unofficial tool. Not affiliated with, endorsed by, or sponsored by USTA or Universal Tennis. <a href="/maindraw/">More about MainDraw</a></p>
+  </main>
+
+  <script>
+    // Show only this phone's store; a computer shows both. iPadOS calls itself a Mac, so touch tells them apart.
+    var agent = navigator.userAgent;
+    var android = /Android/i.test(agent);
+    var ios = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+    if (android || ios) {
+      document.querySelectorAll('[data-store="' + (android ? 'ios' : 'android') + '"]').forEach(function (el) { el.hidden = true; });
+    }
+    document.getElementById('copy').addEventListener('click', function () {
+      var button = this;
+      function done() { button.textContent = 'Copied'; setTimeout(function () { button.textContent = 'Copy'; }, 2000); }
+      function pick() { getSelection().selectAllChildren(document.getElementById('code')); if (document.execCommand('copy')) done(); else button.textContent = 'Hold the code to copy'; }
+      if (navigator.clipboard) navigator.clipboard.writeText('FRIEND25').then(done, pick); else pick();
+    });
+  </script>
+</body>
+</html>

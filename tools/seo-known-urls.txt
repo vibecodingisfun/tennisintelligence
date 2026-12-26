@@ -9,6 +9,7 @@
 /usta/
 /videos/
 /maindraw/
+/maindraw/friend/
 /about/
 /charts/
 /videos/usta-best-6-tournaments/

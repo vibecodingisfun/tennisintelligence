@@ -266,7 +266,7 @@ def page(vids):
 </main>
 
 <footer class="footer">
-  <p class="credit">Videos play from YouTube (privacy-enhanced mode: nothing loads from YouTube until you press play). Support: <a href="mailto:admin@tennisintelligence.org">admin@tennisintelligence.org</a>.</p>
+  <p class="credit">Videos play from YouTube (privacy-enhanced mode: nothing loads from YouTube until you press play). Support: <a href="mailto:admin@tennisintelligence.org">admin@tennisintelligence.org</a>. © 2026 Tennis Intelligence LLC.</p>
 {nav("Footer")}
 </footer>
 <script>
@@ -460,7 +460,7 @@ def video_page(v, m, by_key):
 </main>
 
 <footer class="footer">
-  <p class="credit">Videos play from YouTube (privacy-enhanced mode: nothing loads from YouTube until you press play). <a href="{watch}">Watch on YouTube</a>.</p>
+  <p class="credit">Videos play from YouTube (privacy-enhanced mode: nothing loads from YouTube until you press play). <a href="{watch}">Watch on YouTube</a>. © 2026 Tennis Intelligence LLC.</p>
 {nav("Footer")}
 </footer>
 <script>
